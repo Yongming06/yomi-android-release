@@ -1,0 +1,18 @@
+# Yomi Android 1.0.27（游戏 v0.20.4）
+
+对应电脑端游戏 **v0.20.4**：https://github.com/Yongming06/yomi-release/releases/tag/yomi-v0.20.4
+
+## 本版修复（相对 APK 1.0.26 / vc26）
+
+1. **详情悬浮窗固定右下角**：长按 / 悬停卡牌、角色、牌堆、技能弹出的详情面板，改为始终贴视口右下角（right/bottom 10px、宽 320、内容可滚动、不越界），并按 `documentZoom` 做缩放补偿。
+   - 旧实现用 CSS `calc(10px / var(--zoom))` 做补偿，Android WebView 对 `calc()` 里的除法解析不一致，导致手机上定位失效；现改为 JS 按缩放算好 px 后以内联 `!important` 写入，不再依赖 calc 除法。
+2. **控制菜单「作」立即生效**：接管 `pointerup` / `touchend` / `click`（350ms 去重），判据由「`_status.paused`」改为「控制菜单打开 + 在局」，手机端点「作」当场生效：伤害 / 回复 / 摸牌 / 弃牌 / 横置 / 翻面 / 复活 / 换人；致命伤害进入濒死并保留出牌阶段。
+
+## 安装
+
+覆盖安装即可（versionCode 27 ≥ 旧包）。见仓库 README。
+
+## 校验
+
+- 包内 `_yomi_ui_intro_corner.js`、`_yomi_cheat_immediate.js` 与游戏 v0.20.4 源码构建产物逐字节一致
+- 签名：v1 + v2 + v3（`apksigner verify --min-sdk-version 21`）
