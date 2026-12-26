@@ -1,23 +1,30 @@
 # Yomi Android Release（无名杀自制 · 安卓侧载包）
 
-本仓库只放 **Android APK**；电脑端游戏本体与桌面安装包在 [`Yongming06/yomi-release`](https://github.com/Yongming06/yomi-release)。
+## 下载
 
-## 版本映射
-
-| APK | 游戏本体 | 说明 |
-|---|---|---|
-| **1.0.27（vc27）** | **v0.20.4** | 对应桌面 Release：[yomi-v0.20.4](https://github.com/Yongming06/yomi-release/releases/tag/yomi-v0.20.4) |
+- [最新安卓版（稳定版）](https://github.com/Yongming06/yomi-android-release/releases/latest) · 在页面下方的 **Assets（附件）** 中下载 `.apk` 文件。安卓版本号、版本代码（`versionCode`，简称 `vc`）和对应的游戏版本见该页说明。
+- [Windows 最新稳定版](https://github.com/Yongming06/yomi-release/releases/latest) · 需要电脑端完整包时，选择名称含 `yomi-full` 和 `win64` 的 ZIP 文件。
 
 ## 安装
 
-1. 下载下方 Release 里的 `yomi-android-1.0.27-vc27-*.apk`；
-2. 侧载安装（首次需在系统设置里允许「安装未知来源应用」）；
-3. **覆盖安装**即可保留原有存档/设置；`versionCode=27` 不低于旧包，可直接覆盖升级；
-4. 若系统提示「应用未安装」，先卸载旧版再装（存档在应用私有目录，卸载会清空，请先备份）。
+**安装失败时，保留原应用，不要卸载，也不要清除应用数据。** 卸载或清除数据可能导致本地存档和设置丢失。
 
-## 桌面端
+### 首次安装
 
-电脑端游戏与桌面安装包：<https://github.com/Yongming06/yomi-release/releases/tag/yomi-v0.20.4>
+打开下载的 APK，按系统提示安装。如果系统要求允许“安装未知应用”，仅给本次打开 APK 的可信应用授权，安装后可关闭该权限。
+
+### 更新已有版本
+
+先备份重要存档，并确认备份保存在应用之外。安装前，核对新旧应用的 ID（包名）、签名和版本代码（`versionCode`）。
+
+| 检查结果 | 能否尝试覆盖更新 | 建议操作 |
+| --- | --- | --- |
+| 版本较低 | 不要 | 保留现有版本，等待版本代码不低于已装版本的安装包。 |
+| 应用身份或签名不匹配 | 不要 | 核对包名、签名和下载来源，不要通过卸载来绕过冲突。 |
+| 信息不全 | 不要 | 保留系统报错和可查到的版本信息，先向维护者确认。 |
+| 身份一致且签名兼容、版本不低 | 可以 | 打开 APK，按系统提示更新。若仍提示“应用未安装”，请停止操作并保留报错。 |
+
+[Android 官方更新条件](https://developer.android.com/google/play/app-updates)说明了应用 ID、签名兼容性和版本代码的要求。
 
 ## 许可
 
